@@ -171,7 +171,7 @@ window.SITE = {
 
     /* Trailer music: a heading, one line of text and the poster wall. */
     trailers: {
-      title: "Trailer music (6 years of professional music work)",
+      title: "Trailer music (10+ years of professional music work)",
       text: "Selected achievements with placed music in the following campaigns:",
       showTitles: false,   // true = the title is printed under each poster
       /* One block per poster. audio ("media/audio/name.mp3") and link are optional. */
