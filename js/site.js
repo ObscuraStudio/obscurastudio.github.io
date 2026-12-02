@@ -6,7 +6,7 @@
 
   // This script is always loaded fresh, but a browser may still hold an older copy of the page and its stylesheets.
   // Make sure the stylesheets match this script, so new markup never meets old styles.
-  const STYLE_VERSION = "12";
+  const STYLE_VERSION = "13";
   const restyled = [];
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
     const href = l.getAttribute("href") || "";
