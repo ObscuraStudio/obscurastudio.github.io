@@ -221,6 +221,11 @@ window.SITE = {
         org: "Active Fungus Studios GmbH, Munich (remote)",
       },
       {
+        period: "Apr – Aug 2026",
+        title: "Java Developer & Oracle Certified Associate (OCA)",
+        org: "Java Development with AI Bootcamp, neuefische GmbH",
+      },
+      {
         period: "2020 – present",
         title: "Unreal Engine Developer",
         org: "Independent, Leipzig",
