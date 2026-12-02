@@ -6,7 +6,7 @@
 
   // This script is always loaded fresh, but a browser may still hold an older copy of the page and its stylesheets.
   // Make sure the stylesheets match this script, so new markup never meets old styles.
-  const STYLE_VERSION = "11";
+  const STYLE_VERSION = "12";
   const restyled = [];
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
     const href = l.getAttribute("href") || "";
@@ -199,9 +199,15 @@
   const bar = el("header", { class: "bar" },
     el("div", { class: "wrap bar-in" },
       el("h1", { class: "who" }, el("a", { href: "#intro", text: who })),
-      el("nav", { class: "bar-links", "aria-label": "Contact" }, ways.map(([label, text, url]) => {
+      el("nav", { class: "bar-links", "aria-label": "Contact" }, ways.map(([label, text, url, icon]) => {
         const a = el("a", { class: "ico", href: url, ...ext(url), title: label + ": " + text, "aria-label": label + ": " + text });
-        a.innerHTML = ICONS[iconFor(url)];
+        const builtIn = () => { a.innerHTML = ICONS[iconFor(url)]; };
+        if (icon) {
+          // your own icon file; if it cannot be loaded, the built-in pictogram is shown instead
+          const img = el("img", { src: icon, alt: "" });
+          img.addEventListener("error", builtIn);
+          a.append(img);
+        } else builtIn();
         return a;
       }))));
   document.body.insertBefore(bar, root);

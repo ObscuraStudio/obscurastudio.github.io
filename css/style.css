@@ -47,6 +47,7 @@ a:hover{text-decoration-color:var(--bone)}
 .ico:hover{background:var(--shu);color:var(--bone)}
 .ico svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .ico-in{font:700 1.125rem/1 var(--body);letter-spacing:-.02em}
+.ico img{width:1.35rem;height:1.35rem;object-fit:contain}
 
 /* ---------- intro ---------- */
 .hero{position:relative;overflow-x:clip;padding-bottom:clamp(3rem,7vw,5.5rem)}

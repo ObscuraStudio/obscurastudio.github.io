@@ -245,7 +245,9 @@ window.SITE = {
 
   /* ---------- Contact ----------
      Shown as icons in the bar at the top of the page: [label, text, link].
-     A mailto: link gets the envelope, linkedin.com the "in", instagram.com the camera, anything else a link arrow. */
+     A mailto: link gets the envelope, linkedin.com the "in", instagram.com the camera, anything else a link arrow.
+     To use an official icon instead, put the file into media/icons/ and add it as a fourth entry:
+     ["Instagram", "@max_tofelde", "https://www.instagram.com/max_tofelde/", "media/icons/instagram.svg"] */
   contact: {
     title: "Contact",
     jp: "連絡先",
