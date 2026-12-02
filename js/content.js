@@ -171,7 +171,7 @@ window.SITE = {
 
     /* Trailer music: a heading, one line of text and the poster wall. */
     trailers: {
-      title: "Trailer music",
+      title: "Trailer music (6 years of professional music work)",
       text: "Selected achievements with placed music in the following campaigns:",
       showTitles: false,   // true = the title is printed under each poster
       /* One block per poster. audio ("media/audio/name.mp3") and link are optional. */
@@ -186,7 +186,7 @@ window.SITE = {
 
     /* Band music, shown after the trailer posters. One block per band; copy a block to add one.
        "mine" is an optional line of text, "link" an optional link: ["Listen", "https://..."]. */
-    bandsTitle: "Band music",
+    bandsTitle: "Band music (20+ years as live musician & songwriter)",
     bands: [
       {
         title: "Deadlock",
