@@ -28,6 +28,7 @@ window.SITE = {
     about: [
       "I work where animation meets code: the animation graph, the gameplay logic that feeds it, and the tools around both.",
       "At the studio that means city builders full of NPCs who have to interact reliably and player actions that feel polished. In my own time it means horror, where a single character has to feel right in every frame and the atmosphere is key.",
+      "I adopt new technology early: Always learning the newest tools, and always looking for the faster workflow.",
     ],
     /* The list beside it. Each line is ["Label", "Text"]; ["Text"] alone is shown without a label. */
     kit: [
