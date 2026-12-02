@@ -9,6 +9,11 @@
      poster:  "media/clip.jpg"     still image shown before playing (for YouTube: save the video's
                                    thumbnail into media/thumbs/ so the page does not have to ask YouTube for it)
    Fill in youtube OR file. Leave both empty and the frame stays empty.
+
+   LOOPS (system cards): a fourth field for a short silent clip that plays by itself while it is on screen.
+     loop:    "media/loops/locomotion.mp4"   6 to 10 seconds, no sound, about 1 to 3 MB
+   With a loop set, youtube or file becomes the full clip behind a "Full clip" button on the loop.
+   Add a poster too: it shows while the loop loads, and to visitors who switched animations off.
    ===================================================================== */
 
 window.SITE = {
@@ -65,58 +70,56 @@ window.SITE = {
       hint: "One continuous take from the showcase map: walk, traverse, draw a weapon, fight. 30 to 45 seconds.",
     },
 
-    /* One entry per system with a clip. Copy a block to add one, delete a block to remove one. */
+    /* One entry per system with a clip. Copy a block to add one, delete a block to remove one.
+       loop = short silent clip that plays by itself; youtube or file = the full clip (see LOOPS at the top). */
     systems: [
       {
-        title: "Locomotion and animation graph",
-        text: "The player character's base movement and the Animation Blueprint that drives her body.",
-        youtube: "", file: "", poster: "",
-        hint: "Start, stop, turn and pivot, with the animation debug view next to the game view.",
+        title: "Locomotion",
+        text: "Walk, sprint, crouch, slide and quick turn in one C++ component, with speeds per direction and an Animation Blueprint tuned so the feet stay planted.",
+        loop: "", youtube: "", file: "", poster: "",
+        hint: "Loop: start, sprint, slide, crouch on one lane. Full clip: the same run with the Rewind Debugger next to the game view.",
       },
       {
-        title: "Weapon animation layers",
-        text: "Each weapon brings its own animation layer on top of the body graph. Pistol and bokken are in.",
-        youtube: "", file: "", poster: "",
-        hint: "Switch between pistol and bokken while moving.",
+        title: "Weapon Animation Layers",
+        text: "Each weapon brings its own linked animation layer, so a new weapon never touches the body graph. Pistol and bokken are in.",
+        loop: "", youtube: "", file: "", poster: "",
+        hint: "Loop: switch between pistol and bokken while moving. Full clip: the same with the linked layer class visible.",
       },
       {
-        title: "Traversal",
-        text: "Ladders, narrow passages, and pushing and pulling objects.",
-        youtube: "", file: "", poster: "",
-        hint: "A ladder, a narrow passage and one push or pull, in a single take.",
+        title: "Traversal / Interaction",
+        text: "Ladders, narrow passages, vaults, push and pull, and doors with locks, all reached through one interaction pipeline that draws its prompt on the object.",
+        loop: "", youtube: "", file: "", poster: "",
+        hint: "Loop: a ladder, a narrow passage and one push in a single take. Full clip: add a locked door and an object with two actions.",
       },
       {
-        title: "Combat core",
-        text: "The combat foundation in C++ that weapons and enemies plug into.",
-        youtube: "", file: "", poster: "",
-        hint: "One melee exchange and one ranged, with hit reactions.",
+        title: "Enemy AI / Combat",
+        text: "Villagers notice by sight and sound, then fight as a group: a combat director hands out attack tickets and ring positions. Poise, hit zones and damage types sit underneath.",
+        loop: "", youtube: "", file: "", poster: "",
+        hint: "Loop: a mask shot into a stagger in a group fight. Full clip: sneak past a patrol, get spotted, fight four villagers with the AI debug overlay on.",
       },
       {
-        title: "Enemy AI",
-        text: "Behaviour for the first enemy types. Ranged and hiding enemies come next.",
-        youtube: "", file: "", poster: "",
-        hint: "An enemy noticing, approaching and attacking, with the AI debug overlay on.",
+        title: "Save System",
+        text: "Save slots at save points and autosave checkpoints that wait until the player is out of combat and not mid-action. Built on Easy Multi Save; enemies that were killed stay dead after loading.",
+        loop: "", youtube: "", file: "", poster: "",
+        hint: "Loop: walk through an autosave trigger. Full clip: trigger it mid-fight, show it waiting, then load and show the dead enemy still gone.",
       },
       {
-        title: "Camera",
-        text: "The third-person camera and how it behaves while exploring and fighting.",
-        youtube: "", file: "", poster: "",
-        hint: "Explore, aim and tight-space behaviour in one walk-through.",
+        title: "Advanced IK Setups",
+        text: "Foot and spine placement on slopes and stairs (DragonIK), weapon hand IK, a door-push hand and the flashlight grip, layered in a fixed order after the locomotion graph.",
+        loop: "", youtube: "", file: "", poster: "",
+        hint: "Loop: stairs and a slope, close on the feet. Full clip: foot IK off and on, then a door push and the two-handed pistol grip up close.",
       },
     ],
 
     /* The table under the clips: [system, what it covers, state] */
     more: [
-      ["Weapon component", "Pistol and bokken with attack and equip montages and a reload lockout.", "Built"],
-      ["Interaction and world markers", "What the player can interact with, and the markers that point to it.", "Built"],
-      ["Doors", "Door actors and their rules for opening.", "Built"],
-      ["Flashlight", "The player's flashlight.", "Built"],
-      ["Save and autosave", "Saving and loading game state, with autosave.", "Built"],
-      ["Audio manager", "One place that owns music and sound playback.", "Built"],
-      ["Collectibles", "Pickups and their tracking.", "Built, content open"],
-      ["Story data", "Dialogue, monologue and collectible text, authored as CSV and imported as data tables.", "Data built"],
-      ["Localization", "Text pipeline set up for 11 languages.", "Set up"],
-      ["Loading screen and tutorial popups", "Front-end pieces around the game loop.", "Built"],
+      ["Camera System", "Third-person camera driven by presets: framing changes by pushing a preset, with focus, shake, lock-on and a hand-over to cutscene cameras.", "Built"],
+      ["Audio Manager", "One subsystem owns music and ambience: crossfades between stage and combat music, stems through MetaSounds, ambience layers and ducking.", "Built"],
+      ["Bark Manager", "Enemy voice lines from a data table with chance, cooldown and priority. A bark can alert nearby enemies, and idle chatter is answered by a second speaker.", "Built"],
+      ["Data Driven Content", "Dialogue, monologue and collectible text authored as CSV and imported as data tables. Enemies, weapons, hit reactions and impacts are tuned in data assets.", "Data built, story runtime open"],
+      ["Localization", "One text pipeline set up for 11 languages, with one file per language for translators.", "Set up"],
+      ["Menus", "Main menu, settings and save slots on Menu System Pro, plus the collectibles menu, loading screen and tutorial popups, all on a fixed 16:9 frame.", "Built"],
+      ["MetaHumans", "The player character is a MetaHuman: body and face run as separate Animation Blueprints, and a light rig keeps her and her hair readable in dark scenes.", "In use"],
     ],
   },
 

@@ -6,7 +6,7 @@
 
   // This script is always loaded fresh, but a browser may still hold an older copy of the page and its stylesheets.
   // Make sure the stylesheets match this script, so new markup never meets old styles.
-  const STYLE_VERSION = "13";
+  const STYLE_VERSION = "14";
   const restyled = [];
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
     const href = l.getAttribute("href") || "";
@@ -40,26 +40,71 @@
       : el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
 
   /* ---------- video frames ---------- */
+  const ytOk = id => /^[\w-]{11}$/.test(id || "");
+  const ytFrame = (id, title) => el("iframe", {
+    src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`,
+    title, allow: "autoplay; encrypted-media; picture-in-picture", allowfullscreen: "",
+  });
+  // Silent loops play only while they are on screen. A visitor who asked for reduced motion starts them by hand.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const loopWatch = "IntersectionObserver" in window ? new IntersectionObserver(entries => entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !v.dataset.held) v.play().catch(() => {});
+    else v.pause();
+  }), { threshold: 0.35 }) : null;
+
   function frame(m, name) {
     m = m || {};
     const title = m.title || name || "Video";
     const box = el("div", { class: "slot" });
-    if (m.file) {
+    if (m.loop) {
+      // loop: a short silent clip that plays by itself. file or youtube, if set, is the full clip behind the button.
+      const v = el("video", { src: m.loop, poster: m.poster || null, preload: m.poster ? "none" : "metadata", muted: "", "aria-label": title + ", silent loop" });
+      v.muted = true; v.loop = true; v.playsInline = true;
+      const toggle = el("button", { class: "loop-btn loop-toggle", type: "button" });
+      const label = () => {
+        const word = v.paused ? "Play" : "Pause";
+        toggle.textContent = word; toggle.setAttribute("aria-label", word + " loop: " + title);
+      };
+      toggle.addEventListener("click", () => {
+        if (v.paused) { delete v.dataset.held; v.play().catch(() => {}); }
+        else { v.dataset.held = "1"; v.pause(); }
+      });
+      v.addEventListener("play", label); v.addEventListener("pause", label); label();
+      v.addEventListener("error", () => {
+        if (draft && !box.querySelector(".slot-miss")) box.append(el("p", { class: "slot-miss", text: "Loop file not found: " + m.loop }));
+      });
+      if (calm || !loopWatch) v.dataset.held = "1";
+      if (loopWatch) loopWatch.observe(v);
+      box.append(v, toggle);
+      if (m.file || ytOk(m.youtube)) {
+        const more = el("button", { class: "loop-btn loop-full", type: "button", text: "Full clip", "aria-label": "Play the full clip: " + title });
+        more.addEventListener("click", () => {
+          if (loopWatch) loopWatch.unobserve(v);
+          v.pause();
+          let full;
+          if (m.file) {
+            full = el("video", { src: m.file, poster: m.poster || null, "aria-label": title });
+            full.controls = true; full.playsInline = true; full.autoplay = true;
+          } else full = ytFrame(m.youtube, title);
+          box.classList.remove("looping");
+          box.replaceChildren(full);
+        });
+        box.append(more);
+      }
+      box.classList.add("filled", "looping");
+    } else if (m.file) {
       const v = el("video", { src: m.file, poster: m.poster || null, preload: "metadata", "aria-label": title });
       v.controls = true; v.muted = true; v.loop = true; v.playsInline = true;
       box.append(v); box.classList.add("filled");
-    } else if (/^[\w-]{11}$/.test(m.youtube || "")) {
+    } else if (ytOk(m.youtube)) {
       // Nothing is requested from YouTube until the visitor clicks.
       const b = el("button", { class: "yt" + (m.poster ? " has-poster" : ""), type: "button", "aria-label": "Play video: " + title },
         el("span", { class: "yt-go", "aria-hidden": "true" }),
         el("span", { class: "yt-cap" }, el("span", { class: "yt-title", text: title }), el("small", { text: "Loads from YouTube" })));
       if (m.poster) b.style.backgroundImage = `url("${encodeURI(m.poster)}")`;
       b.addEventListener("click", () => {
-        const f = el("iframe", {
-          src: `https://www.youtube-nocookie.com/embed/${m.youtube}?autoplay=1&rel=0`,
-          title, allow: "autoplay; encrypted-media; picture-in-picture", allowfullscreen: "",
-        });
-        box.replaceChildren(f);
+        box.replaceChildren(ytFrame(m.youtube, title));
       });
       box.append(b); box.classList.add("filled");
     } else if (draft) {
