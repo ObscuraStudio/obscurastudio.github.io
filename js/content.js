@@ -127,7 +127,7 @@ window.SITE = {
     items: [
       {
         title: "Medieval Frontiers",
-        facts: [["Studio", "Active Fungus Studios GmbH"], ["Role", "Technical animator"]],
+        facts: [["Studio", "Active Fungus Studios GmbH"], ["Role", "Technical Animator"]],
         about: "A first-person village builder in a medieval wilderness: settle, farm, craft and keep your people alive.",
         mine: "Rigs & IK for the animals, Control Rigs for Player/NPCs, authored quest flow and gameplay experience.",   // what YOU built. Shown to visitors.
         todo: "",
