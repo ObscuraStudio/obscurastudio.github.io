@@ -259,7 +259,7 @@ window.SITE = {
     ways: [
       ["Email", "maximilian.tofelde@gmail.com", "mailto:maximilian.tofelde@gmail.com"],
       ["LinkedIn", "Maximilian Tofelde", "https://www.linkedin.com/in/maximilian-tofelde-b841b9215/"],
-      ["Instagram", "@max_tofelde", "https://www.instagram.com/max_tofelde/"],
+      ["Instagram", "@max_tofelde", "https://www.instagram.com/max_tofelde/", "Instagram_Glyph_White.svg"],
     ],
   },
 
