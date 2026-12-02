@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<!-- These lines are what search engines and link previews show. Edit them by hand. -->
+<title>Maximilian Tofelde | Technical animator and gameplay programmer</title>
+<meta name="description" content="Maximilian Tofelde, technical animator and gameplay programmer in Unreal Engine 5. Character animation systems and gameplay code for horror games, shown through Natsu no Marōdo.">
+<meta property="og:title" content="Maximilian Tofelde | Technical animator and gameplay programmer">
+<meta property="og:description" content="Character animation systems and gameplay code for horror games.">
+<meta property="og:type" content="website">
+<!-- Add a 1200 x 630 px image as media/og.jpg, then remove the comment marks around the next line and put in your address.
+<meta property="og:image" content="https://obscurastudio.github.io/media/og.jpg">
+-->
+<meta name="theme-color" content="#070606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23070606'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23c8161d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+<a class="skip" href="#natsu">Skip to the work</a>
+
+<main id="site">
+  <noscript><p style="padding:2rem">This page needs JavaScript to show its content.</p></noscript>
+</main>
+
+<footer><div class="wrap" id="foot"></div></footer>
+
+<nav class="tl" aria-label="Page timeline">
+  <div class="tl-in">
+    <div class="tl-now" id="tlNow" aria-hidden="true">Intro</div>
+    <div class="tl-lanes">
+      <div class="tl-marks" id="tlMarks"></div>
+      <div class="tl-track" id="tlTrack"></div>
+      <div class="tl-head" id="tlHead" aria-hidden="true"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- Loads js/content.js and js/site.js fresh on every visit, so edits show up without clearing the browser cache. -->
+<script>
+(function () {
+  var v = Date.now();
+  function load(src, next) {
+    var s = document.createElement("script");
+    s.src = src + "?v=" + v; s.onload = next; s.onerror = next;
+    document.body.appendChild(s);
+  }
+  load("js/content.js", function () { load("js/site.js"); });
+})();
+</script>
+</body>
+</html>

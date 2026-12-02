@@ -1,0 +1,263 @@
+/* =====================================================================
+   CONTENT
+   Everything the page shows is set in this file. Change text between the
+   quotes, save, upload. Nothing else needs to be touched.
+
+   VIDEOS: every video block has the same three fields.
+     youtube: "3gT9ZNgu-jg"        the 11 characters after "v=" in a YouTube link
+     file:    "media/clip.mp4"     a file you put into the media folder
+     poster:  "media/clip.jpg"     still image shown before playing (for YouTube: save the video's
+                                   thumbnail into media/thumbs/ so the page does not have to ask YouTube for it)
+   Fill in youtube OR file. Leave both empty and the frame stays empty.
+   ===================================================================== */
+
+window.SITE = {
+
+  /* true  = empty video frames and the "To fill in" notes are visible (for you).
+     false = they are hidden (for visitors). Set to false before you share the link. */
+  draft: true,
+
+  /* ---------- Intro ---------- */
+  person: {
+    name: "Maximilian Tofelde",                               // top left
+    roles: ["Gameplay Programmer", "Technical Animator"],     // the large lines; they shrink by themselves to fit the page
+    statement: "Gameplay systems from prototype to polished state.",   // the punchline under the roles
+    art: "media/natsu-hero.jpg",   // picture behind the headline, fading into the page. Leave empty ("") for the red disc.
+
+    /* About me: sits directly under the headline (there is no separate About section any more). */
+    about: [
+      "I work where animation meets code: the animation graph, the gameplay logic that feeds it, and the tools around both.",
+      "At the studio that means city builders full of NPCs who have to interact reliably and player actions that feel polished. In my own time it means horror, where a single character has to feel right in every frame and the atmosphere is key.",
+    ],
+    /* The list beside it. Each line is ["Label", "Text"]; ["Text"] alone is shown without a label. */
+    kit: [
+      ["Currently", "Active Fungus Studios GmbH"],
+      ["Based", "Leipzig, Germany"],
+      ["Engine", "Unreal Engine 5.8 and 5.9"],
+      ["Code", "C++, Blueprints, Gameplay Ability System, Rider"],
+      ["Animation", "Animation Pipelines, Control Rigs, Sequencer work, fast prototypes"],
+      ["Assets", "Blender, Substance Painter, Photoshop, Obsidian"],
+      ["Audio", "Cubase, Nuendo"],
+    ],
+  },
+
+  showreel: {
+    title: "Showreel",
+    youtube: "", file: "", poster: "",
+    hint: "60 to 90 seconds, best shots first. Set youtube or file for the showreel in js/content.js.",
+  },
+
+  /* ---------- Natsu no Marōdo ---------- */
+  natsu: {
+    title: "Solo Development - Natsu no Marōdo",
+    jp: "夏の客人",
+    lead: "Third-person action horror, set in a Japanese mountain town.",
+    text: "I design, write the gameplay code, build the animation systems and create the audio myself. The gameplay layer consists of C++ parents with subsystems that talk to each other through gameplay tags and interfaces.",
+    facts: [
+      ["Project", "in development"],
+      ["Role", "Generalist"],
+      ["Engine", "Unreal Engine 5.8"],
+    ],
+    gameplay: {
+      title: "Natsu no Marōdo gameplay",
+      youtube: "", file: "", poster: "",
+      hint: "One continuous take from the showcase map: walk, traverse, draw a weapon, fight. 30 to 45 seconds.",
+    },
+
+    /* One entry per system with a clip. Copy a block to add one, delete a block to remove one. */
+    systems: [
+      {
+        title: "Locomotion and animation graph",
+        text: "The player character's base movement and the Animation Blueprint that drives her body.",
+        youtube: "", file: "", poster: "",
+        hint: "Start, stop, turn and pivot, with the animation debug view next to the game view.",
+      },
+      {
+        title: "Weapon animation layers",
+        text: "Each weapon brings its own animation layer on top of the body graph. Pistol and bokken are in.",
+        youtube: "", file: "", poster: "",
+        hint: "Switch between pistol and bokken while moving.",
+      },
+      {
+        title: "Traversal",
+        text: "Ladders, narrow passages, and pushing and pulling objects.",
+        youtube: "", file: "", poster: "",
+        hint: "A ladder, a narrow passage and one push or pull, in a single take.",
+      },
+      {
+        title: "Combat core",
+        text: "The combat foundation in C++ that weapons and enemies plug into.",
+        youtube: "", file: "", poster: "",
+        hint: "One melee exchange and one ranged, with hit reactions.",
+      },
+      {
+        title: "Enemy AI",
+        text: "Behaviour for the first enemy types. Ranged and hiding enemies come next.",
+        youtube: "", file: "", poster: "",
+        hint: "An enemy noticing, approaching and attacking, with the AI debug overlay on.",
+      },
+      {
+        title: "Camera",
+        text: "The third-person camera and how it behaves while exploring and fighting.",
+        youtube: "", file: "", poster: "",
+        hint: "Explore, aim and tight-space behaviour in one walk-through.",
+      },
+    ],
+
+    /* The table under the clips: [system, what it covers, state] */
+    more: [
+      ["Weapon component", "Pistol and bokken with attack and equip montages and a reload lockout.", "Built"],
+      ["Interaction and world markers", "What the player can interact with, and the markers that point to it.", "Built"],
+      ["Doors", "Door actors and their rules for opening.", "Built"],
+      ["Flashlight", "The player's flashlight.", "Built"],
+      ["Save and autosave", "Saving and loading game state, with autosave.", "Built"],
+      ["Audio manager", "One place that owns music and sound playback.", "Built"],
+      ["Collectibles", "Pickups and their tracking.", "Built, content open"],
+      ["Story data", "Dialogue, monologue and collectible text, authored as CSV and imported as data tables.", "Data built"],
+      ["Localization", "Text pipeline set up for 11 languages.", "Set up"],
+      ["Loading screen and tutorial popups", "Front-end pieces around the game loop.", "Built"],
+    ],
+  },
+
+  /* ---------- Studio work (current) ---------- */
+  studio: {
+    title: "Professional studio work",
+    jp: "仕事",
+    text: "Currently temporarily employed at Active Fungus Studios GmbH.",
+    items: [
+      {
+        title: "Medieval Frontiers",
+        facts: [["Studio", "Active Fungus Studios GmbH"], ["Role", "Technical animator"]],
+        about: "A first-person village builder in a medieval wilderness: settle, farm, craft and keep your people alive.",
+        mine: "Rigs & IK for the animals, Control Rigs for Player/NPCs, authored quest flow and gameplay experience.",   // what YOU built. Shown to visitors.
+        todo: "",
+        video: { title: "Medieval Frontiers, demo release trailer", youtube: "fYLqwv_LN78", file: "", poster: "media/thumbs/medieval-frontiers.jpg" },
+        link: ["Medieval Frontiers on Steam", "https://store.steampowered.com/app/1207360/Medieval_Frontiers/"],
+      },
+      {
+        title: "Prospera",
+        facts: [["Studio", "Active Fungus Studios GmbH"], ["Role", "Technical Animator, Gameplay Programmer"]],
+        about: "A city builder played in first and third person, set in the Victorian era. You start as a lumberjack and grow a steam-powered city around you.",
+        mine: "Building and maintaining the interaction/equipment system based on GAS, creating rigs & animation pipeline for animators, maintaining & expanding the mount system.",
+        todo: "",
+        video: { title: "Prospera, gamescom trailer 2026", youtube: "3gT9ZNgu-jg", file: "", poster: "media/thumbs/prospera.jpg" },
+        link: ["Prospera on Steam", "https://store.steampowered.com/app/2971410/Prospera/"],
+      },
+      {
+        title: "Permafrost",
+        facts: [["Studio", "SpaceRocket Games"], ["Role", "Technical Animator (external contract)"]],
+        about: "A survival sandbox in a frozen, post-apocalyptic world, playable alone or in four-player co-op.",
+        mine: "Animations for Player/NPCs, created a pipeline for animators, built rigs and a retargeter for the animal companion.",
+        todo: "",
+        video: { title: "Permafrost, Early Access launch trailer", youtube: "oJRnCehptEo", file: "", poster: "media/thumbs/permafrost.jpg" },
+        link: ["Permafrost on Steam", "https://store.steampowered.com/app/2254990/Permafrost/"],
+      },
+      {
+        title: "Wild Life",
+        facts: [["Studio", "Candy Valley Network"], ["Role", "Additional Composer (Freelancer)"]],
+        about: "A story-driven open-world action RPG for adults, set on the alien world of Kerpal.",
+        mine: "Writing and mixing music for in-game cutscenes.",
+        todo: "",
+        video: { title: "Wild Life, cinematic trailer", youtube: "yVRD-9TwMdw", file: "", poster: "media/thumbs/wild-life.jpg" },
+        link: ["", ""],   // ["Wild Life on Steam", "https://store.steampowered.com/app/..."]
+      },
+    ],
+  },
+  /* ---------- Music ---------- */
+  music: {
+    title: "Music",
+    jp: "音楽",
+
+    /* Trailer music: a heading, one line of text and the poster wall. */
+    trailers: {
+      title: "Trailer music",
+      text: "Selected achievements with placed music in the following campaigns:",
+      showTitles: false,   // true = the title is printed under each poster
+      /* One block per poster. audio ("media/audio/name.mp3") and link are optional. */
+      posters: [
+        { title: "Devil May Cry", poster: "media/posters/devil-may-cry.jpg", audio: "", link: "" },
+        { title: "The Super Mario Galaxy Movie", poster: "media/posters/super-mario-galaxy.jpg", audio: "", link: "" },
+        { title: "X-Men '97", poster: "media/posters/x-men-97.jpg", audio: "", link: "" },
+        { title: "John Wick, tenth anniversary", poster: "media/posters/john-wick.jpg", audio: "", link: "" },
+        { title: "", poster: "media/posters/campaign-5.jpg", audio: "", link: "" },   // no title is printed on this poster: fill it in
+      ],
+    },
+
+    /* Band music, shown after the trailer posters. One block per band; copy a block to add one.
+       "mine" is an optional line of text, "link" an optional link: ["Listen", "https://..."]. */
+    bandsTitle: "Band music",
+    bands: [
+      {
+        title: "Deadlock",
+        facts: [["Role", "Guitarist and producer"]],
+        video: { title: "Deadlock, Persephone Is Dead (music video)", youtube: "I6SIe1hlWNA", file: "", poster: "media/thumbs/deadlock.jpg" },
+        mine: "", link: ["", ""],
+      },
+      {
+        title: "Walking Dead On Broadway",
+        facts: [["Role", "Guitarist, writer, producer"]],
+        video: { title: "Walking Dead On Broadway, music video", youtube: "xTfB07g_Wf4", file: "", poster: "media/thumbs/walking-dead-on-broadway.jpg" },
+        mine: "", link: ["", ""],
+      },
+      {
+        title: "Kanonenfieber",
+        facts: [["Role", "Orchestration (selected tracks)"]],
+        video: { title: "Kanonenfieber, music video", youtube: "GUXFIl8Hc5w", file: "", poster: "media/thumbs/kanonenfieber.jpg" },
+        mine: "", link: ["", ""],
+      },
+    ],
+  },
+
+  /* ---------- Career ---------- */
+  career: {
+    title: "Career",
+    jp: "経歴",
+    text: "",
+    /* One block per station, newest first. */
+    items: [
+      {
+        period: "2026 – present",
+        title: "Gameplay Programmer / Technical Animator",
+        org: "Active Fungus Studios GmbH, Munich (remote)",
+      },
+      {
+        period: "2020 – present",
+        title: "Unreal Engine Developer",
+        org: "Independent, Leipzig",
+      },
+      {
+        period: "2019 – present",
+        title: "Composer and Sound Designer, film and game trailers",
+        org: "Freelance and Elegy Music",
+      },
+      {
+        period: "2022 – 2025",
+        title: "Executive Assistant to Management",
+        org: "SK Dienstleistungs- & Verwaltung GmbH",
+      },
+      {
+        period: "2010 – 2021",
+        title: "Industrial Mechanic, Work Preparation, Project Purchasing",
+        org: "Kirow Ardelt, RailMaint, FläktGroup",
+      },
+    ],
+  },
+
+  /* ---------- Contact ----------
+     Shown as icons in the bar at the top of the page: [label, text, link].
+     A mailto: link gets the envelope, linkedin.com the "in", instagram.com the camera, anything else a link arrow. */
+  contact: {
+    title: "Contact",
+    jp: "連絡先",
+    ways: [
+      ["Email", "maximilian.tofelde@gmail.com", "mailto:maximilian.tofelde@gmail.com"],
+      ["LinkedIn", "Maximilian Tofelde", "https://www.linkedin.com/in/maximilian-tofelde-b841b9215/"],
+      ["Instagram", "@max_tofelde", "https://www.instagram.com/max_tofelde/"],
+    ],
+  },
+
+  footer: {
+    copyright: "© 2026 Maximilian Tofelde",
+    links: [["Legal notice", "impressum.html"], ["Privacy", "datenschutz.html"]],
+  },
+};
