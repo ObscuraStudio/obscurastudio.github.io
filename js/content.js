@@ -36,7 +36,7 @@ window.SITE = {
       ["Engine", "Unreal Engine 5.8 and 5.9"],
       ["Code", "C++, Blueprints, Gameplay Ability System, Rider"],
       ["Animation", "Animation Pipelines, Control Rigs, Sequencer work, fast prototypes"],
-      ["Assets", "Blender, Substance Painter, Photoshop, Obsidian"],
+      ["Assets", "Blender, Substance Painter, Photoshop, Obsidian, Diversion, Perforce"],
       ["Audio", "Cubase, Nuendo"],
     ],
   },
