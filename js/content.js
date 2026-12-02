@@ -121,7 +121,7 @@ window.SITE = {
 
   /* ---------- Studio work (current) ---------- */
   studio: {
-    title: "Professional studio work",
+    title: "Professional studio work (Indie)",
     jp: "仕事",
     text: "Currently temporarily employed at Active Fungus Studios GmbH.",
     items: [
