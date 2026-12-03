@@ -104,10 +104,10 @@ window.SITE = {
         hint: "Loop: walk through an autosave trigger. Full clip: trigger it mid-fight, show it waiting, then load and show the dead enemy still gone.",
       },
       {
-        title: "Advanced IK Setups",
-        text: "Foot and spine placement on slopes and stairs (DragonIK), weapon hand IK, a door-push hand and the flashlight grip, layered in a fixed order after the locomotion graph.",
-        loop: "", youtube: "", file: "", poster: "",
-        hint: "Loop: stairs and a slope, close on the feet. Full clip: foot IK off and on, then a door push and the two-handed pistol grip up close.",
+        title: "Inspection / Collectible System",
+        text: "Documents, photos and voice messages open an inspection on pickup: turn the object, flip it over and read a transcript. Every find is tracked from one data table and filed in the collectibles menu. Inspection runs on Inspection System Pro.",
+        loop: "media/loops/inspection.mp4", youtube: "", file: "", poster: "media/loops/inspection.jpg",
+        hint: "Loop: pick up a document, flip it, then find it in the collectibles menu. Full clip: add a photo and a voice message.",
       },
     ],
 
