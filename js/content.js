@@ -76,19 +76,19 @@ window.SITE = {
       {
         title: "Locomotion",
         text: "Walk, sprint, crouch, slide and quick turn in one C++ component, with speeds per direction and an Animation Blueprint tuned so the feet stay planted.",
-        loop: "", youtube: "", file: "", poster: "",
+        loop: "media/loops/locomotion.mp4", youtube: "", file: "", poster: "media/loops/locomotion.jpg",
         hint: "Loop: start, sprint, slide, crouch on one lane. Full clip: the same run with the Rewind Debugger next to the game view.",
       },
       {
         title: "Weapon Animation Layers",
         text: "Each weapon brings its own linked animation layer, so a new weapon never touches the body graph. Pistol and bokken are in.",
-        loop: "", youtube: "", file: "", poster: "",
+        loop: "media/loops/weapon-layers.mp4", youtube: "", file: "", poster: "media/loops/weapon-layers.jpg",
         hint: "Loop: switch between pistol and bokken while moving. Full clip: the same with the linked layer class visible.",
       },
       {
         title: "Traversal / Interaction",
         text: "Ladders, narrow passages, vaults, push and pull, and doors with locks, all reached through one interaction pipeline that draws its prompt on the object.",
-        loop: "", youtube: "", file: "", poster: "",
+        loop: "media/loops/traversal-interaction.mp4", youtube: "", file: "", poster: "media/loops/traversal-interaction.jpg",
         hint: "Loop: a ladder, a narrow passage and one push in a single take. Full clip: add a locked door and an object with two actions.",
       },
       {
@@ -100,7 +100,7 @@ window.SITE = {
       {
         title: "Save System",
         text: "Save slots at save points and autosave checkpoints that wait until the player is out of combat and not mid-action. Built on Easy Multi Save; enemies that were killed stay dead after loading.",
-        loop: "", youtube: "", file: "", poster: "",
+        loop: "media/loops/save-system.mp4", youtube: "", file: "", poster: "media/loops/save-system.jpg",
         hint: "Loop: walk through an autosave trigger. Full clip: trigger it mid-fight, show it waiting, then load and show the dead enemy still gone.",
       },
       {
