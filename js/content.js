@@ -94,7 +94,7 @@ window.SITE = {
       {
         title: "Enemy AI / Combat",
         text: "Villagers notice by sight and sound, then fight as a group: a combat director hands out attack tickets and ring positions. Poise, hit zones and damage types sit underneath.",
-        loop: "", youtube: "", file: "", poster: "",
+        loop: "media/loops/combat.mp4", youtube: "", file: "", poster: "media/loops/combat.jpg",
         hint: "Loop: a mask shot into a stagger in a group fight. Full clip: sneak past a patrol, get spotted, fight four villagers with the AI debug overlay on.",
       },
       {
