@@ -221,7 +221,7 @@ window.SITE = {
     items: [
       {
         period: "2026 – present",
-        title: "Gameplay Programmer / Technical Animator",
+        title: "Gameplay Programmer /  Technical Animator",
         org: "Active Fungus Studios GmbH, Munich (remote)",
       },
       {
