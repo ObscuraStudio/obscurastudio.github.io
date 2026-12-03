@@ -20,7 +20,7 @@ window.SITE = {
 
   /* true  = empty video frames and the "To fill in" notes are visible (for you).
      false = they are hidden (for visitors). Set to false before you share the link. */
-  draft: true,
+  draft: false,
 
   /* ---------- Intro ---------- */
   person: {
