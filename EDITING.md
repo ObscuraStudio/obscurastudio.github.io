@@ -11,6 +11,7 @@ Everything on the page is in **`js/content.js`**. Open it in Rider or any editor
 | change name, job titles, punchline, about text and tool list | `person` |
 | show a thumbnail on a YouTube video | save the image into `media/thumbs/`, set `poster: "media/thumbs/name.jpg"` |
 | add the showreel | `showreel`: set `youtube` (video ID) or `file` |
+| show a word in red | put stars around it in any text: `"built on *GAS*"` |
 | add a silent loop to a system card | put the file in `media/loops/`, set `loop: "media/loops/name.mp4"` on that system |
 | add the full clip behind a loop | set `file: "media/name.mp4"` or `youtube` on the same system; the loop gets a "Full clip" button |
 | add a clip to a system without a loop | leave `loop` empty, set `file: "media/name.mp4"` |

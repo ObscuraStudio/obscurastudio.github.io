@@ -14,6 +14,10 @@
      loop:    "media/loops/locomotion.mp4"   6 to 10 seconds, no sound, about 1 to 3 MB
    With a loop set, youtube or file becomes the full clip behind a "Full clip" button on the loop.
    Add a poster too: it shows while the loop loads, and to visitors who switched animations off.
+
+   RED WORDS: put stars around a word or phrase in any text and it is shown in red.
+     "The gameplay layer is *C++* with subsystems."
+   Use it sparingly, one or two per text; headings and titles do not take it.
    ===================================================================== */
 
 window.SITE = {
@@ -31,9 +35,9 @@ window.SITE = {
 
     /* About me: sits directly under the headline (there is no separate About section any more). */
     about: [
-      "I work where animation meets code: the animation graph, the gameplay logic that feeds it, and the tools around both.",
-      "At the studio that means city builders full of NPCs who have to interact reliably and player actions that feel polished. In my own time it means horror, where a single character has to feel right in every frame and the atmosphere is key.",
-      "I adopt new technology early: Always learning the newest tools, and always looking for the faster workflow.",
+      "I work where *animation meets code*: the animation graph, the gameplay logic behind it and the tools around both.",
+      "At the studio that means *city builders* full of NPCs that have to interact reliably. In my own time it means *horror*, where one character has to feel right in every frame.",
+      "I adopt new tools early and keep looking for the *faster workflow*.",
     ],
     /* The list beside it. Each line is ["Label", "Text"]; ["Text"] alone is shown without a label. */
     kit: [
@@ -58,7 +62,7 @@ window.SITE = {
     title: "Solo Development - Natsu no Marōdo",
     jp: "夏の客人",
     lead: "Third-person action horror, set in a Japanese mountain town.",
-    text: "I design, write the gameplay code, build the animation systems and create the audio myself. The gameplay layer consists of C++ parents with subsystems that talk to each other through gameplay tags and interfaces.",
+    text: "I do the design, gameplay code, animation systems and audio myself. The gameplay layer is *C++ parents and subsystems* that talk through *gameplay tags* and interfaces.",
     facts: [
       ["Project", "in development"],
       ["Role", "Generalist"],
@@ -75,37 +79,37 @@ window.SITE = {
     systems: [
       {
         title: "Locomotion",
-        text: "Walk, sprint, crouch, slide and quick turn in one C++ component, with speeds per direction and an Animation Blueprint tuned so the feet stay planted.",
+        text: "Walk, sprint, crouch, slide and quick turn in one *C++ component*, with speeds per direction and an *Animation Blueprint* tuned so the feet stay planted.",
         loop: "media/loops/locomotion.mp4", youtube: "", file: "", poster: "media/loops/locomotion.jpg",
         hint: "Loop: start, sprint, slide, crouch on one lane. Full clip: the same run with the Rewind Debugger next to the game view.",
       },
       {
         title: "Weapon Animation Layers",
-        text: "Each weapon brings its own linked animation layer, so a new weapon never touches the body graph. Pistol and bokken are in.",
+        text: "Each weapon brings its own *linked animation layer*, so a new weapon never touches the body graph. Pistol and bokken are in.",
         loop: "media/loops/weapon-layers.mp4", youtube: "", file: "", poster: "media/loops/weapon-layers.jpg",
         hint: "Loop: switch between pistol and bokken while moving. Full clip: the same with the linked layer class visible.",
       },
       {
         title: "Traversal / Interaction",
-        text: "Ladders, narrow passages, vaults, push and pull, and doors with locks, all reached through one interaction pipeline that draws its prompt on the object.",
+        text: "Ladders, narrow passages, vaults, push and pull, and doors with locks, all reached through *one interaction pipeline* that draws its prompt on the object.",
         loop: "media/loops/traversal-interaction.mp4", youtube: "", file: "", poster: "media/loops/traversal-interaction.jpg",
         hint: "Loop: a ladder, a narrow passage and one push in a single take. Full clip: add a locked door and an object with two actions.",
       },
       {
         title: "Enemy AI / Combat",
-        text: "Villagers notice by sight and sound, then fight as a group: a combat director hands out attack tickets and ring positions. Poise, hit zones and damage types sit underneath.",
+        text: "Villagers notice by sight and sound, then fight as a group: a *combat director* hands out *attack tickets* and ring positions. Poise, hit zones and damage types sit underneath.",
         loop: "media/loops/combat.mp4", youtube: "", file: "", poster: "media/loops/combat.jpg",
         hint: "Loop: a mask shot into a stagger in a group fight. Full clip: sneak past a patrol, get spotted, fight four villagers with the AI debug overlay on.",
       },
       {
         title: "Save System",
-        text: "Save slots at save points and autosave checkpoints that wait until the player is out of combat and not mid-action. Built on Easy Multi Save; enemies that were killed stay dead after loading.",
+        text: "Save slots at save points and *autosave checkpoints* that wait until the player is out of combat and not mid-action. Built on Easy Multi Save; enemies that were killed stay dead after loading.",
         loop: "media/loops/save-system.mp4", youtube: "", file: "", poster: "media/loops/save-system.jpg",
         hint: "Loop: walk through an autosave trigger. Full clip: trigger it mid-fight, show it waiting, then load and show the dead enemy still gone.",
       },
       {
         title: "Inspection / Collectible System",
-        text: "Documents, photos and voice messages open an inspection on pickup: turn the object, flip it over and read a transcript. Every find is tracked from one data table and filed in the collectibles menu. Inspection runs on Inspection System Pro.",
+        text: "Documents, photos and voice messages open an inspection on pickup: turn the object, flip it over and read a transcript. Every find is tracked from *one data table* and filed in the collectibles menu. Inspection runs on Inspection System Pro.",
         loop: "media/loops/inspection.mp4", youtube: "", file: "", poster: "media/loops/inspection.jpg",
         hint: "Loop: pick up a document, flip it, then find it in the collectibles menu. Full clip: add a photo and a voice message.",
       },
@@ -113,13 +117,13 @@ window.SITE = {
 
     /* The table under the clips: [system, what it covers, state] */
     more: [
-      ["Camera System", "Third-person camera driven by presets: framing changes by pushing a preset, with focus, shake, lock-on and a hand-over to cutscene cameras.", "Built"],
-      ["Audio Manager", "One subsystem owns music and ambience: crossfades between stage and combat music, stems through MetaSounds, ambience layers and ducking.", "Built"],
-      ["Bark Manager", "Enemy voice lines from a data table with chance, cooldown and priority. A bark can alert nearby enemies, and idle chatter is answered by a second speaker.", "Built"],
-      ["Data Driven Content", "Dialogue, monologue and collectible text authored as CSV and imported as data tables. Enemies, weapons, hit reactions and impacts are tuned in data assets.", "Data built, story runtime open"],
-      ["Localization", "One text pipeline set up for 11 languages, with one file per language for translators.", "Set up"],
-      ["Menus", "Main menu, settings and save slots on Menu System Pro, plus the collectibles menu, loading screen and tutorial popups, all on a fixed 16:9 frame.", "Built"],
-      ["MetaHumans", "The player character is a MetaHuman: body and face run as separate Animation Blueprints, and a light rig keeps her and her hair readable in dark scenes.", "In use"],
+      ["Camera System", "Third-person camera driven by *presets*: framing changes by pushing a preset, with focus, shake, lock-on and a hand-over to cutscene cameras.", "Built"],
+      ["Audio Manager", "One subsystem owns music and ambience: crossfades between stage and combat music, stems through *MetaSounds*, ambience layers and ducking.", "Built"],
+      ["Bark Manager", "Enemy voice lines from a *data table* with chance, cooldown and priority. A bark can alert nearby enemies, and idle chatter is answered by a second speaker.", "Built"],
+      ["Data Driven Content", "Dialogue, monologue and collectible text authored as *CSV* and imported as data tables. Enemies, weapons, hit reactions and impacts are tuned in data assets.", "Data built, story runtime open"],
+      ["Localization", "One text pipeline set up for *11 languages*, with one file per language for translators.", "Set up"],
+      ["Menus", "Main menu, settings and save slots on Menu System Pro, plus the collectibles menu, loading screen and tutorial popups, all on a *fixed 16:9 frame*.", "Built"],
+      ["MetaHumans", "The player character is a MetaHuman: body and face run as *separate Animation Blueprints*, and a light rig keeps her and her hair readable in dark scenes.", "In use"],
     ],
   },
 
@@ -133,7 +137,7 @@ window.SITE = {
         title: "Medieval Frontiers",
         facts: [["Studio", "Active Fungus Studios GmbH"], ["Role", "Technical Animator"]],
         about: "A first-person village builder in a medieval wilderness: settle, farm, craft and keep your people alive.",
-        mine: "Rigs & IK for the animals, Control Rigs for Player/NPCs, authored quest flow and gameplay experience.",   // what YOU built. Shown to visitors.
+        mine: "*Rigs & IK* for the animals, *Control Rigs* for Player/NPCs, authored quest flow and gameplay experience.",   // what YOU built. Shown to visitors.
         todo: "",
         video: { title: "Medieval Frontiers, demo release trailer", youtube: "fYLqwv_LN78", file: "", poster: "media/thumbs/medieval-frontiers.jpg" },
         link: ["Medieval Frontiers on Steam", "https://store.steampowered.com/app/1207360/Medieval_Frontiers/"],
@@ -142,7 +146,7 @@ window.SITE = {
         title: "Prospera",
         facts: [["Studio", "Active Fungus Studios GmbH"], ["Role", "Technical Animator, Gameplay Programmer"]],
         about: "A city builder played in first and third person, set in the Victorian era. You start as a lumberjack and grow a steam-powered city around you.",
-        mine: "Building and maintaining the interaction/equipment system based on GAS, creating rigs & animation pipeline for animators, maintaining & expanding the mount system.",
+        mine: "Building and maintaining the interaction/equipment system based on *GAS*, creating rigs & *animation pipeline* for animators, maintaining & expanding the mount system.",
         todo: "",
         video: { title: "Prospera, gamescom trailer 2026", youtube: "3gT9ZNgu-jg", file: "", poster: "media/thumbs/prospera.jpg" },
         link: ["Prospera on Steam", "https://store.steampowered.com/app/2971410/Prospera/"],
@@ -151,7 +155,7 @@ window.SITE = {
         title: "Permafrost",
         facts: [["Studio", "SpaceRocket Games"], ["Role", "Technical Animator (external contract)"]],
         about: "A survival sandbox in a frozen, post-apocalyptic world, playable alone or in four-player co-op.",
-        mine: "Animations for Player/NPCs, created a pipeline for animators, built rigs and a retargeter for the animal companion.",
+        mine: "Animations for Player/NPCs, created a *pipeline for animators*, built rigs and a *retargeter* for the animal companion.",
         todo: "",
         video: { title: "Permafrost, Early Access launch trailer", youtube: "oJRnCehptEo", file: "", poster: "media/thumbs/permafrost.jpg" },
         link: ["Permafrost on Steam", "https://store.steampowered.com/app/2254990/Permafrost/"],
@@ -160,7 +164,7 @@ window.SITE = {
         title: "Wild Life",
         facts: [["Studio", "Candy Valley Network"], ["Role", "Additional Composer (Freelancer)"]],
         about: "A story-driven open-world action RPG for adults, set on the alien world of Kerpal.",
-        mine: "Writing and mixing music for in-game cutscenes.",
+        mine: "Writing and mixing *music for in-game cutscenes*.",
         todo: "",
         video: { title: "Wild Life, cinematic trailer", youtube: "yVRD-9TwMdw", file: "", poster: "media/thumbs/wild-life.jpg" },
         link: ["", ""],   // ["Wild Life on Steam", "https://store.steampowered.com/app/..."]

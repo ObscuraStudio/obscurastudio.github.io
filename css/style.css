@@ -10,6 +10,7 @@
   --bone:#e8e1d3;       /* text */
   --ash:#958c84;        /* secondary text */
   --shu:#c8161d;        /* seal red: Japanese labels, playhead, underlines */
+  --shu-hi:#e8403f;     /* highlighted words in running text: a brighter red, so small text stays readable */
   --shu-deep:#6b0b10;   /* disc and closing band */
   --kin:#b39a5b;        /* aged gold: frame ticks and timeline markers only */
   --display:"IM Fell English","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;   /* headings and running text */
@@ -98,7 +99,9 @@ a:hover{text-decoration-color:var(--bone)}
 .hero-about{display:grid;gap:clamp(1.75rem,4vw,4rem);margin-top:clamp(2rem,4.5vw,3.75rem);padding-top:clamp(1.5rem,3vw,2.25rem);border-top:1px solid rgba(232,225,211,.3)}
 @media (min-width:54rem){.hero-about{grid-template-columns:7fr 5fr}}
 .about-text p{max-width:38rem;font-family:var(--display);font-size:clamp(1.25rem,1.6vw,1.4375rem);line-height:1.5}
-.about-text p + p{margin-top:1rem;color:var(--bone);opacity:.82;font-size:1.1875rem}
+.about-text p + p{margin-top:1rem;color:color-mix(in srgb,var(--bone) 82%,var(--sumi));font-size:1.1875rem}
+/* *word* in content.js */
+.hl{font-style:normal;font-weight:inherit;color:var(--shu-hi)}
 .hero-about .kit dt{color:var(--bone);opacity:.6}
 .reel{margin-top:clamp(2.5rem,5vw,4rem)}
 

@@ -6,7 +6,7 @@
 
   // This script is always loaded fresh, but a browser may still hold an older copy of the page and its stylesheets.
   // Make sure the stylesheets match this script, so new markup never meets old styles.
-  const STYLE_VERSION = "14";
+  const STYLE_VERSION = "15";
   const restyled = [];
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
     const href = l.getAttribute("href") || "";
@@ -33,11 +33,14 @@
   };
   const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const ext = url => /^https?:/.test(url) ? { rel: "noopener" } : {};
+  // *word* in a text from content.js is shown in red. Everything else stays plain text.
+  const rich = text => String(text == null ? "" : text).split(/\*([^*\s](?:[^*]*[^*\s])?)\*/)
+    .map((t, i) => i % 2 ? el("em", { class: "hl", text: t }) : t);
   // ["Label", "Text"] shows both; ["Text"] alone shows the text without a label.
   const facts = (list, cls) => el("dl", { class: "facts" + (cls ? " " + cls : "") },
     (list || []).map(([k, v]) => v === undefined
-      ? el("div", { class: "solo" }, el("dd", { text: k }))
-      : el("div", {}, el("dt", { text: k }), el("dd", { text: v }))));
+      ? el("div", { class: "solo" }, el("dd", {}, rich(k)))
+      : el("div", {}, el("dt", { text: k }), el("dd", {}, rich(v)))));
 
   /* ---------- video frames ---------- */
   const ytOk = id => /^[\w-]{11}$/.test(id || "");
@@ -128,12 +131,12 @@
 
   function credit(item, wide) {
     const note = item.mine
-      ? el("p", { class: "mine", text: item.mine })
+      ? el("p", { class: "mine" }, rich(item.mine))
       : (draft && item.todo ? el("p", { class: "draft" }, el("b", { text: "To fill in: " }), item.todo) : null);
     const text = [
       el("h3", { text: item.title }),
       facts(item.facts),
-      item.about ? el("p", { class: "about", text: item.about }) : null,
+      item.about ? el("p", { class: "about" }, rich(item.about)) : null,
       note,
       item.link && item.link[1] ? el("p", { class: "more" }, el("a", { href: item.link[1], ...ext(item.link[1]), text: item.link[0] })) : null,
     ];
@@ -153,7 +156,7 @@
   const legacy = S.about || {};
   const aboutText = P.about || legacy.paragraphs || [];
   const kit = P.kit || [...(P.facts || []), ...(legacy.kit || [])];
-  const kitRows = list => list.flatMap(([k, v]) => v === undefined ? [el("dd", { class: "solo", text: k })] : [el("dt", { text: k }), el("dd", { text: v })]);
+  const kitRows = list => list.flatMap(([k, v]) => v === undefined ? [el("dd", { class: "solo" }, rich(k))] : [el("dt", { text: k }), el("dd", {}, rich(v))]);
   const reel = frame(S.showreel, S.showreel && S.showreel.title);
   out.push(el("section", { class: "hero", id: "intro", "data-tl": "Intro" },
     el("div", { class: "wrap stage" },
@@ -164,38 +167,38 @@
         el("div", { class: "pitch" },
           el("p", { class: "roles" }, roles.map((r, i) =>
             el("span", { class: "role" }, i ? el("i", { class: "rule", "aria-hidden": "true" }) : null, el("span", { class: "t", text: r })))),
-          P.statement ? el("p", { class: "statement", text: P.statement }) : null),
+          P.statement ? el("p", { class: "statement" }, rich(P.statement)) : null),
         el("a", { class: "hero-title", href: "#natsu", "aria-label": N.title + ", my horror game in development" },
           el("span", { class: "romaji", "aria-hidden": "true", text: N.title }),
           el("span", { class: "kanji", lang: "ja", "aria-hidden": "true", text: N.jp })))),
       aboutText.length || kit.length ? el("div", { class: "hero-about" },
-        el("div", { class: "about-text" }, aboutText.map(t => el("p", { text: t }))),
+        el("div", { class: "about-text" }, aboutText.map(t => el("p", {}, rich(t)))),
         el("dl", { class: "kit" }, kitRows(kit))) : null),
     reel ? el("div", { class: "wrap reel" }, reel) : null));
 
   /* ---------- Natsu no Marōdo ---------- */
   out.push(section("natsu", N, "",
-    el("p", { class: "intro" }, el("strong", { text: N.lead + " " }), N.text),
+    el("p", { class: "intro" }, el("strong", {}, rich(N.lead), " "), rich(N.text)),
     facts(N.facts, "row"),
     (g => g ? el("div", { class: "feature" }, g) : null)(frame(N.gameplay, "Gameplay capture")),
     N.systems && N.systems.length ? [
       el("h3", { class: "sub", text: "Systems" }),
       el("div", { class: "systems" }, N.systems.map(s =>
         el("div", { id: "sys-" + slug(s.title), "data-mark": s.title },
-          frame(s, s.title), el("h4", { text: s.title }), el("p", { text: s.text })))),
+          frame(s, s.title), el("h4", { text: s.title }), el("p", {}, rich(s.text))))),
     ] : null,
     N.more && N.more.length ? [
       el("h3", { class: "sub", text: "Also in the project" }),
       el("table", { class: "rest" },
         el("thead", {}, el("tr", {}, ["System", "What it covers", "State"].map(t => el("th", { scope: "col", text: t })))),
-        el("tbody", {}, N.more.map(([a, b, c]) => el("tr", {}, el("th", { scope: "row", text: a }), el("td", { text: b }), el("td", { text: c }))))),
+        el("tbody", {}, N.more.map(([a, b, c]) => el("tr", {}, el("th", { scope: "row", text: a }), el("td", {}, rich(b)), el("td", { text: c }))))),
     ] : null));
 
   /* ---------- studio and recent work ---------- */
   for (const [id, data] of [["studio", S.studio], ["recent", S.recent]]) {
     if (!data || !data.items || !data.items.length) continue;
     out.push(section(id, data, "",
-      data.text ? el("p", { class: "intro", text: data.text }) : null,
+      data.text ? el("p", { class: "intro" }, rich(data.text)) : null,
       el("div", { class: "credits" }, data.items.map(i => credit(i, data.items.length === 1)))));
   }
 
@@ -214,7 +217,7 @@
     out.push(section("music", M, "",
       T.title || posters.length ? [
         el("h3", { class: "sub first", text: T.title || "Trailer music" }),
-        T.text ? el("p", { class: "sub-text", text: T.text }) : null,
+        T.text ? el("p", { class: "sub-text" }, rich(T.text)) : null,
         posters.length ? el("div", { class: "posters" }, posters) : null,
       ] : null,
       bands.length ? [
@@ -226,11 +229,11 @@
   /* ---------- career ---------- */
   const K = S.career;
   if (K && K.items && K.items.length) out.push(section("career", K, "",
-    K.text ? el("p", { class: "intro", text: K.text }) : null,
+    K.text ? el("p", { class: "intro" }, rich(K.text)) : null,
     el("ol", { class: "career" + (K.items.some(i => i.text) ? "" : " brief") }, K.items.map(i => el("li", {},
       el("p", { class: "when", text: i.period }),
       el("div", { class: "what" }, el("h3", { text: i.title }), i.org ? el("p", { class: "org", text: i.org }) : null),
-      i.text ? el("p", { class: "how", text: i.text }) : null)))));
+      i.text ? el("p", { class: "how" }, rich(i.text)) : null)))));
 
   /* ---------- top bar: name on the left, contact icons on the right; stays in view while scrolling ---------- */
   const ICONS = {
