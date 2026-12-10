@@ -66,7 +66,7 @@ window.SITE = {
     facts: [
       ["Project", "in development"],
       ["Role", "Generalist"],
-      ["Engine", "Unreal Engine 5.8"],
+      ["Engine", "Unreal Engine 5.9"],
     ],
     gameplay: {
       title: "Natsu no Marōdo gameplay",
