@@ -122,8 +122,9 @@ window.SITE = {
       ["Bark Manager", "Enemy voice lines from a *data table* with chance, cooldown and priority. A bark can alert nearby enemies, and idle chatter is answered by a second speaker.", "Built"],
       ["Data Driven Content", "Dialogue, monologue and collectible text authored as *CSV* and imported as data tables. Enemies, weapons, hit reactions and impacts are tuned in data assets.", "Data built, story runtime open"],
       ["Localization", "One text pipeline set up for *11 languages*, with one file per language for translators.", "Set up"],
-      ["Menus", "Main menu, settings and save slots on Menu System Pro, plus the collectibles menu, loading screen and tutorial popups, all on a *fixed 16:9 frame*.", "Built"],
       ["MetaHumans", "The player character is a MetaHuman: body and face run as *separate Animation Blueprints*, and a light rig keeps her and her hair readable in dark scenes.", "In use"],
+      ["Unreal Animation Framework", "Moving the character animation to Epic's new, still experimental framework: the graph is evaluated on *worker threads* instead of the game thread, which frees frame time and keeps the setup future-proof.", "In progress"],
+      ["Smart Objects", "Enemies and NPCs will find, claim and use *interaction spots* placed in the world, so their behaviour in a scene is set up by placing objects.", "In progress"],
     ],
   },
 
