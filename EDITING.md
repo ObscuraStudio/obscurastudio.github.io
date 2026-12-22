@@ -22,6 +22,8 @@ Everything on the page is in **`js/content.js`**. Open it in Rider or any editor
 | add or change a band | `music.bands` |
 | edit the career stations | `career.items` |
 | change the contact icons in the top bar | `contact.ways` |
+| change or remove the logo beside the name | `person.mark` |
+| change or remove the studio logo in the footer | `footer.logo` |
 | hide empty frames and notes | set `draft: false` at the top |
 
 A YouTube video ID is the 11 characters after `v=` in the video's address.

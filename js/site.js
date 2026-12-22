@@ -6,7 +6,7 @@
 
   // This script is always loaded fresh, but a browser may still hold an older copy of the page and its stylesheets.
   // Make sure the stylesheets match this script, so new markup never meets old styles.
-  const STYLE_VERSION = "15";
+  const STYLE_VERSION = "16";
   const restyled = [];
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
     const href = l.getAttribute("href") || "";
@@ -246,7 +246,8 @@
   const ways = (S.contact && S.contact.ways) || [];
   const bar = el("header", { class: "bar" },
     el("div", { class: "wrap bar-in" },
-      el("h1", { class: "who" }, el("a", { href: "#intro", text: who })),
+      el("h1", { class: "who" + (P.mark ? " marked" : "") }, el("a", { href: "#intro" },
+        P.mark ? el("img", { class: "mark", src: P.mark, alt: "" }) : null, who)),
       el("nav", { class: "bar-links", "aria-label": "Contact" }, ways.map(([label, text, url, icon]) => {
         const a = el("a", { class: "ico", href: url, ...ext(url), title: label + ": " + text, "aria-label": label + ": " + text });
         const builtIn = () => { a.innerHTML = ICONS[iconFor(url)]; };
@@ -263,6 +264,8 @@
   root.replaceChildren(...out);
 
   const F = S.footer || {};
+  if (F.logo) document.getElementById("foot").before(
+    el("div", { class: "wrap sign" }, el("img", { src: F.logo, alt: F.logoAlt || "", loading: "lazy" })));
   document.getElementById("foot").replaceChildren(
     el("span", { text: F.copyright || "" }),
     el("span", {}, (F.links || []).map(([t, u]) => el("a", { href: u, text: t }))));

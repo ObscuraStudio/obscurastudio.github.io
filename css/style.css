@@ -44,6 +44,8 @@ a:hover{text-decoration-color:var(--bone)}
 .bar .who{font:400 clamp(1.25rem,1.8vw,1.5rem)/1.2 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .who a{display:flex;align-items:center;gap:.6em;text-decoration:none}
 .bar .who a::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--shu)}
+.bar .marked a::before{content:none}
+.bar .mark{flex:none;width:2.25rem;height:2.25rem}
 .bar-links{display:flex;gap:.15rem;margin-right:-.6rem}
 .ico{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;text-decoration:none;color:var(--bone);transition:color .2s,background-color .2s}
 .ico:hover{background:var(--shu);color:var(--bone)}
@@ -256,6 +258,8 @@ a:hover{text-decoration-color:var(--bone)}
 .ways dt{font-size:.8125rem;opacity:.75}
 .ways dd{font:400 clamp(1.25rem,2.2vw,1.625rem)/1.3 var(--display);overflow-wrap:anywhere}
 footer{padding-block:1.5rem;font-size:.8125rem;color:var(--ash)}
+footer .wrap.sign{justify-content:center;padding-block:0 clamp(2rem,5vw,3.5rem)}
+footer .sign img{width:clamp(8rem,13vw,11rem);height:auto;aspect-ratio:1391/1494}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
 footer a{text-decoration-thickness:1px;margin-left:1rem}
 footer a:first-child{margin-left:0}

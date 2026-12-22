@@ -29,6 +29,7 @@ window.SITE = {
   /* ---------- Intro ---------- */
   person: {
     name: "Maximilian Tofelde",                               // top left
+    mark: "media/brand/obscura-nox-icon.svg",                 // small logo beside the name. Leave empty ("") for the red dot.
     roles: ["Gameplay Programmer", "Technical Animator"],     // the large lines; they shrink by themselves to fit the page
     statement: "Gameplay systems from prototype to polished state.",   // the punchline under the roles
     art: "media/natsu-hero.jpg",   // picture behind the headline, fading into the page. Leave empty ("") for the red disc.
@@ -273,6 +274,7 @@ window.SITE = {
   },
 
   footer: {
+    logo: "media/brand/obscura-nox-logo.svg", logoAlt: "Obscura Nox",   // studio logo above the footer line. Leave logo empty ("") to hide it.
     copyright: "© 2026 Maximilian Tofelde",
     links: [["Legal notice", "impressum.html"], ["Privacy", "datenschutz.html"]],
   },
