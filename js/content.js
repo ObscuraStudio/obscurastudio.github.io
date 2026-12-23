@@ -32,7 +32,7 @@ window.SITE = {
     mark: "media/brand/obscura-nox-icon.svg",                 // small logo beside the name. Leave empty ("") for the red dot.
     roles: ["Gameplay Programmer", "Technical Animator"],     // the large lines; they shrink by themselves to fit the page
     statement: "Gameplay systems from prototype to polished state.",   // the punchline under the roles
-    art: "media/natsu-hero.jpg",   // picture behind the headline, fading into the page. Leave empty ("") for the red disc.
+    art: "media/inari-hero.jpg",   // picture behind the headline, fading into the page. Leave empty ("") for the red disc.
 
     /* About me: sits directly under the headline (there is no separate About section any more). */
     about: [
@@ -58,10 +58,12 @@ window.SITE = {
     hint: "60 to 90 seconds, best shots first. Set youtube or file for the showreel in js/content.js.",
   },
 
-  /* ---------- Natsu no Marōdo ---------- */
-  natsu: {
-    title: "Solo Development - Natsu no Marōdo",
-    jp: "夏の客人",
+  /* ---------- Project Inari ---------- */
+  inari: {
+    title: "Solo Development - Project Inari",                 // shown in the timeline, and as the headline when there is no banner
+    jp: "稲荷",
+    logo: "media/brand/project-inari-title.svg",              // the game's title, in the intro and on the banner
+    banner: "media/inari-banner.jpg",                         // wide picture at the top of the section, with the logo on it. Leave empty ("") for a plain headline.
     lead: "Third-person action horror, set in a Japanese mountain town.",
     text: "I do the design, gameplay code, animation systems and audio myself. The gameplay layer is *C++ parents and subsystems* that talk through *gameplay tags* and interfaces.",
     facts: [
@@ -70,7 +72,7 @@ window.SITE = {
       ["Engine", "Unreal Engine 5.9"],
     ],
     gameplay: {
-      title: "Natsu no Marōdo gameplay",
+      title: "Project Inari gameplay",
       youtube: "", file: "", poster: "",
       hint: "One continuous take from the showcase map: walk, traverse, draw a weapon, fight. 30 to 45 seconds.",
     },

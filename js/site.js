@@ -6,7 +6,7 @@
 
   // This script is always loaded fresh, but a browser may still hold an older copy of the page and its stylesheets.
   // Make sure the stylesheets match this script, so new markup never meets old styles.
-  const STYLE_VERSION = "16";
+  const STYLE_VERSION = "17";
   const restyled = [];
   document.querySelectorAll('link[rel="stylesheet"]').forEach(l => {
     const href = l.getAttribute("href") || "";
@@ -126,7 +126,12 @@
     return el("section", { class: "band" + (cls ? " " + cls : ""), id, "data-tl": data.title },
       el("div", { class: "wrap sec" },
         el("div", { class: "rail" }, data.jp ? el("span", { class: "jp", lang: "ja", "aria-hidden": "true", text: data.jp }) : null),
-        el("div", { class: "body" }, el("h2", { text: data.title }), kids)));
+        el("div", { class: "body" },
+          data.banner
+            ? el("h2", { class: "banner" }, el("img", { class: "banner-art", src: data.banner, alt: "" }),
+                data.logo ? el("img", { class: "banner-logo", src: data.logo, alt: data.title }) : el("span", { text: data.title }))
+            : el("h2", { text: data.title }),
+          kids)));
   }
 
   function credit(item, wide) {
@@ -145,7 +150,7 @@
       media, wide ? el("div", {}, text) : text);
   }
 
-  const P = S.person, N = S.natsu;
+  const P = S.person, N = S.inari || S.natsu;   // "natsu" was the name of this block in older content files
   const out = [];
 
   /* ---------- intro ---------- */
@@ -168,16 +173,16 @@
           el("p", { class: "roles" }, roles.map((r, i) =>
             el("span", { class: "role" }, i ? el("i", { class: "rule", "aria-hidden": "true" }) : null, el("span", { class: "t", text: r })))),
           P.statement ? el("p", { class: "statement" }, rich(P.statement)) : null),
-        el("a", { class: "hero-title", href: "#natsu", "aria-label": N.title + ", my horror game in development" },
-          el("span", { class: "romaji", "aria-hidden": "true", text: N.title }),
+        el("a", { class: "hero-title" + (N.logo ? " with-logo" : ""), href: "#inari", "aria-label": N.title + ", my horror game in development" },
+          N.logo ? el("img", { class: "game-logo", src: N.logo, alt: "" }) : el("span", { class: "romaji", "aria-hidden": "true", text: N.title }),
           el("span", { class: "kanji", lang: "ja", "aria-hidden": "true", text: N.jp })))),
       aboutText.length || kit.length ? el("div", { class: "hero-about" },
         el("div", { class: "about-text" }, aboutText.map(t => el("p", {}, rich(t)))),
         el("dl", { class: "kit" }, kitRows(kit))) : null),
     reel ? el("div", { class: "wrap reel" }, reel) : null));
 
-  /* ---------- Natsu no Marōdo ---------- */
-  out.push(section("natsu", N, "",
+  /* ---------- Project Inari ---------- */
+  out.push(section("inari", N, "",
     el("p", { class: "intro" }, el("strong", {}, rich(N.lead), " "), rich(N.text)),
     facts(N.facts, "row"),
     (g => g ? el("div", { class: "feature" }, g) : null)(frame(N.gameplay, "Gameplay capture")),
@@ -374,5 +379,6 @@
   layout();
 
   // If the page was opened with #section in the address, go there now that it exists.
+  if (location.hash === "#natsu") history.replaceState(null, "", "#inari");   // old links keep working
   if (location.hash.length > 1) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
 })();

@@ -15,7 +15,8 @@ Everything on the page is in **`js/content.js`**. Open it in Rider or any editor
 | add a silent loop to a system card | put the file in `media/loops/`, set `loop: "media/loops/name.mp4"` on that system |
 | add the full clip behind a loop | set `file: "media/name.mp4"` or `youtube` on the same system; the loop gets a "Full clip" button |
 | add a clip to a system without a loop | leave `loop` empty, set `file: "media/name.mp4"` |
-| add or remove a system | copy or delete a block in `natsu.systems` |
+| add or remove a system | copy or delete a block in `inari.systems` |
+| change the game's title logo or the banner picture | `inari.logo`, `inari.banner` |
 | describe my part on a studio game | fill `mine` on that item |
 | add another game | copy a block in `studio.items` or `recent.items` |
 | add trailer posters | add blocks to `music.trailers.posters` (image in `media/posters/`, optional audio and link) |
